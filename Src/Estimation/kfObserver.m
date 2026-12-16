@@ -37,10 +37,15 @@ function [theta_hat_out,theta_dot_hat_out, omega_hat_out, bias_hat_out, trq_dist
         
         if mod(t,dtUpdate) < dtProp/2 + 1e-12
             M = H*COV*H' + R;
-            K = COV*H' / M;
-            x = x + K * r;
-            COV = (I - K*H)*COV*(I-K*H)' + K*R*K'; % Joseph form
-%             COV = (I - K*H)*COV;
+            if abs(r) < 3 * sqrt(diag(M))
+                K = COV*H' / M;
+                x = x + K * r;
+                COV = (I - K*H)*COV*(I-K*H)' + K*R*K'; % Joseph form
+    %             COV = (I - K*H)*COV;
+            else
+                disp('inconsistent');
+            end
+            
         end
     end
    
