@@ -1,0 +1,38 @@
+*.csv
+
+# MATLAB autosaves and backups
+*.asv
+*.m~
+*.autosave
+*.bak
+
+# Simulink autosaves and caches
+*.slx.r*
+*.mdl.r*
+*.slxc
+
+# Obfuscated MATLAB files
+*.p
+
+# Compiled MEX files
+*.mex*
+
+# Packaged apps and toolboxes
+*.mlappinstall
+*.mltbx
+*.ctf
+
+# Generated help and code-generation files
+helpsearch/
+slprj/
+sccprj/
+codegen/
+
+# MATLAB Drive
+.MATLABDriveTag
+
+# OS/editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
